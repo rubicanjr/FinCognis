@@ -88,6 +88,20 @@ const TEAM_SECTIONS: TeamSection[] = [
         linkedinUrl: "https://www.linkedin.com/in/olivers-mert-uz-2684a8187/",
       },
       {
+        name: "ORKUN EMIN SARI",
+        role: "Market Research",
+        affiliation: "LinkedIn",
+        imageUrl: "/assets/team/orkun.jpeg",
+        linkedinUrl: "https://www.linkedin.com/in/orkuneminsari/",
+      },
+      {
+        name: "ELIF YAYLA",
+        role: "HR Business Partner",
+        affiliation: "LinkedIn",
+        imageUrl: "/assets/team/elif.jpeg",
+        linkedinUrl: "https://www.linkedin.com/in/elif-yayla-985b84240/",
+      },
+      {
         name: "VICTOR RAYE",
         role: "Attorney at Law",
         affiliation: "LinkedIn profili paylasilmadi.",
