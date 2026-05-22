@@ -46,13 +46,6 @@ const TEAM_SECTIONS: TeamSection[] = [
     description: "Büyüme, dağıtım, topluluk, AI operasyonları ve stratejik genişleme süreçlerini yöneten ekip.",
     members: [
       {
-        name: "SAHINCAN YOZBAKAR",
-        role: "AI Solutions",
-        affiliation: "LinkedIn",
-        imageUrl: "/assets/team/sahincan.png",
-        linkedinUrl: "https://www.linkedin.com/in/shahindzhan-yozbakar/?locale=tr",
-      },
-      {
         name: "BATUHAN YALCIN",
         role: "SEO & GEO",
         affiliation: "LinkedIn",
@@ -65,20 +58,6 @@ const TEAM_SECTIONS: TeamSection[] = [
         affiliation: "LinkedIn",
         imageUrl: "/assets/team/yigit.png",
         linkedinUrl: "https://www.linkedin.com/in/yigitataman/",
-      },
-      {
-        name: "ALARA DOLUNAY",
-        role: "Growth Marketing",
-        affiliation: "LinkedIn",
-        imageUrl: "/assets/team/alara.png",
-        linkedinUrl: "https://www.linkedin.com/in/alaradolunay/",
-      },
-      {
-        name: "BUSE MAGDEN",
-        role: "Dijital Processes",
-        affiliation: "LinkedIn",
-        imageUrl: "/assets/team/buse.png",
-        linkedinUrl: "https://www.linkedin.com/in/busemagden/",
       },
       {
         name: "OLIVERS MERT UZ",

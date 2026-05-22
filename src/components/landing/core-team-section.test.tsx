@@ -31,7 +31,7 @@ describe("CoreTeamSection", () => {
     expect(strategicOperatorsSection).not.toBeNull();
 
     const cards = within(strategicOperatorsSection as HTMLElement).getAllByTestId("core-team-member-card");
-    expect(cards).toHaveLength(7);
+    expect(cards).toHaveLength(6);
   });
 
   it("every member card renders avatar images with valid imageUrl paths", () => {
@@ -41,17 +41,16 @@ describe("CoreTeamSection", () => {
       "/assets/team/rubi.png",
       "/assets/team/adrian.png",
       "/assets/team/mina.png",
-      "/assets/team/sahincan.png",
       "/assets/team/batuhan.png",
       "/assets/team/yigit.png",
-      "/assets/team/alara.png",
-      "/assets/team/buse.png",
       "/assets/team/oliversmertuz.png",
+      "/assets/team/orkun.jpeg",
+      "/assets/team/elif.jpeg",
       "/assets/team/victor.png",
     ];
 
     const allAvatars = screen.getAllByTestId("member-avatar");
-    expect(allAvatars.length).toBeGreaterThanOrEqual(10);
+    expect(allAvatars.length).toBeGreaterThanOrEqual(9);
 
     for (const path of expectedPaths) {
       const matching = allAvatars.filter((img) => {
