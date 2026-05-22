@@ -19,7 +19,7 @@ class ToolsClientBoundary extends Component<{ children: ReactNode }, ClientBound
   static getDerivedStateFromError(error: Error): ClientBoundaryState {
     return {
       hasError: true,
-      message: error.message || "İstemci tarafında bilinmeyen bir hata oluştu.",
+      message: error.message || "Beklenmeyen bir durum oluştu.",
     };
   }
 
@@ -32,9 +32,9 @@ class ToolsClientBoundary extends Component<{ children: ReactNode }, ClientBound
     if (this.state.hasError) {
       return (
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-4 text-center text-slate-100">
-          <h1 className="font-display text-2xl font-bold tracking-[0.02em]">Araçlar arayüzü hatası</h1>
+          <h1 className="font-display text-2xl font-bold tracking-[0.02em]">Araçlar sayfasında kısa bir aksaklık oldu</h1>
           <p className="mt-2 text-sm text-slate-300">
-            İstemci tarafında bir bileşen çöktü. Aşağıdaki mesajı paylaşarak hızlıca düzeltebiliriz.
+            Verileriniz korunuyor. Sayfayı yenileyerek devam edebilirsiniz; sorun sürerse aşağıdaki mesajı bizimle paylaşmanız yeterli.
           </p>
           <code className="mt-3 max-w-full break-words rounded-xl border border-red-500/45 bg-red-950/45 px-3 py-2 text-xs text-red-200">
             {this.state.message}
@@ -44,7 +44,7 @@ class ToolsClientBoundary extends Component<{ children: ReactNode }, ClientBound
             onClick={() => window.location.reload()}
             className="mt-4 rounded-xl border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-300/70 hover:text-cyan-200"
           >
-            Sayfayı Yeniden Yükle
+            Yenileyip Devam Et
           </button>
         </main>
       );
@@ -60,7 +60,7 @@ function RuntimeIssueBanner() {
   useEffect(() => {
     const onWindowError = (event: ErrorEvent) => {
       const message = event.error instanceof Error ? event.error.message : event.message;
-      setRuntimeIssue(message || "Bilinmeyen istemci hatası.");
+      setRuntimeIssue(message || "Anlık istemci hatası");
       event.preventDefault();
     };
 
@@ -71,7 +71,7 @@ function RuntimeIssueBanner() {
           ? reason.message
           : typeof reason === "string"
             ? reason
-            : "Yakalanmamış promise hatası.";
+            : "İşlem akışında beklenmeyen bir durum";
       setRuntimeIssue(message);
       event.preventDefault();
     };
@@ -88,8 +88,12 @@ function RuntimeIssueBanner() {
   if (!runtimeIssue) return null;
 
   return (
-    <div className="mb-3 rounded-xl border border-red-500/45 bg-red-950/45 px-3 py-2 text-xs text-red-200">
-      Runtime uyarısı: {runtimeIssue}
+    <div
+      role="alert"
+      aria-live="assertive"
+      className="mb-3 rounded-xl border border-red-500/45 bg-red-950/45 px-3 py-2 text-xs text-red-200"
+    >
+      Anlık bir sorun algılandı: {runtimeIssue}. Verileriniz korunuyor; sayfayı yenileyerek devam edebilirsiniz.
     </div>
   );
 }
@@ -101,12 +105,11 @@ export default function ToolsPageClient() {
         <div className="pointer-events-none absolute inset-0">
           <div className="tools-shell__base absolute inset-0" />
           <div className="tools-shell__aurora absolute inset-0" />
-          <div className="tools-shell__grid absolute inset-0" />
         </div>
 
         <Navbar />
 
-        <main className="relative z-10 mx-auto max-w-[1320px] px-4 pb-10 pt-24 sm:px-6">
+        <main className="relative z-10 mx-auto max-w-[1320px] px-4 pb-12 pt-24 sm:px-6">
           <RuntimeIssueBanner />
 
           <CorrelationTest />
