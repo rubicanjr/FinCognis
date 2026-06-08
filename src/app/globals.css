@@ -1045,30 +1045,30 @@ html.light .presence-badge {
   color: #111111 !important;
 }
 
-html[data-theme="light"] :is(.landing-shell, .tools-shell),
-html.light :is(.landing-shell, .tools-shell) {
+html[data-theme="light"] :is(.landing-shell, .tools-shell:not(.tools-shell--vault)),
+html.light :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) {
   background: #ffffff !important;
   color: #111111 !important;
 }
 
-html[data-theme="light"] :is(.landing-shell, .tools-shell) :is(section, article, aside, div, header, footer, main, nav),
-html.light :is(.landing-shell, .tools-shell) :is(section, article, aside, div, header, footer, main, nav) {
+html[data-theme="light"] :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(section, article, aside, div, header, footer, main, nav),
+html.light :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(section, article, aside, div, header, footer, main, nav) {
   background-color: #ffffff !important;
   background-image: none !important;
 }
 
-html[data-theme="light"] :is(.landing-shell, .tools-shell) :is(h1, h2, h3, h4, h5, h6, p, span, small, strong, em, label, li, th, td),
-html.light :is(.landing-shell, .tools-shell) :is(h1, h2, h3, h4, h5, h6, p, span, small, strong, em, label, li, th, td) {
+html[data-theme="light"] :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(h1, h2, h3, h4, h5, h6, p, span, small, strong, em, label, li, th, td),
+html.light :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(h1, h2, h3, h4, h5, h6, p, span, small, strong, em, label, li, th, td) {
   color: #111111 !important;
 }
 
-html[data-theme="light"] :is(.landing-shell, .tools-shell) :is(a, input, textarea, select),
-html.light :is(.landing-shell, .tools-shell) :is(a, input, textarea, select) {
+html[data-theme="light"] :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(a, input, textarea, select),
+html.light :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(a, input, textarea, select) {
   color: #111111 !important;
 }
 
-html[data-theme="light"] :is(.landing-shell, .tools-shell) :is(input, textarea, select, button),
-html.light :is(.landing-shell, .tools-shell) :is(input, textarea, select, button) {
+html[data-theme="light"] :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(input, textarea, select, button),
+html.light :is(.landing-shell, .tools-shell:not(.tools-shell--vault)) :is(input, textarea, select, button) {
   border-color: #d4d4d8 !important;
 }
 
@@ -1086,8 +1086,8 @@ html.light .landing-primary-btn:hover {
 
 html[data-theme="light"] .landing-shell :is(svg, path, circle, line),
 html.light .landing-shell :is(svg, path, circle, line),
-html[data-theme="light"] .tools-shell :is(svg, path, circle, line),
-html.light .tools-shell :is(svg, path, circle, line) {
+html[data-theme="light"] .tools-shell:not(.tools-shell--vault) :is(svg, path, circle, line),
+html.light .tools-shell:not(.tools-shell--vault) :is(svg, path, circle, line) {
   color: #111111 !important;
   stroke: #111111 !important;
 }
@@ -1105,6 +1105,422 @@ html.light .proof-metrics-title,
 html.light .proof-metrics-value,
 html.light .proof-metrics-label {
   color: #111111 !important;
+}
+
+/* Luminous Vault: scoped dark tools shell that resists global light-mode flattening. */
+.tools-shell--vault {
+  --vault-obsidian: #030915;
+  --vault-obsidian-soft: #07101d;
+  --vault-obsidian-deep: #020611;
+  --vault-glass: rgba(8, 17, 31, 0.8);
+  --vault-border: rgba(148, 215, 255, 0.14);
+  --vault-shadow: 0 36px 110px -72px rgba(2, 12, 27, 0.96);
+  --vault-shadow-soft: 0 24px 70px -52px rgba(8, 47, 73, 0.72);
+  --vault-text: rgba(236, 247, 255, 0.96);
+  --vault-text-muted: rgba(193, 215, 232, 0.8);
+  background:
+    radial-gradient(circle at 18% -10%, rgba(34, 183, 255, 0.18) 0%, transparent 34%),
+    radial-gradient(circle at 82% 2%, rgba(125, 211, 252, 0.1) 0%, transparent 32%),
+    linear-gradient(180deg, #020713 0%, #030915 46%, #020611 100%);
+  color: var(--vault-text);
+}
+
+.tools-shell--vault .tools-shell__base {
+  background:
+    radial-gradient(circle at 14% -8%, rgba(34, 183, 255, 0.22) 0%, transparent 34%),
+    radial-gradient(circle at 84% 6%, rgba(56, 189, 248, 0.12) 0%, transparent 28%),
+    linear-gradient(180deg, var(--vault-obsidian) 0%, var(--vault-obsidian-deep) 100%);
+}
+
+.tools-shell--vault .tools-shell__aurora {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(34, 183, 255, 0.22) 0%, transparent 36%),
+    radial-gradient(circle at 76% 8%, rgba(14, 165, 233, 0.12) 0%, transparent 30%);
+}
+
+.tools-shell--vault .tools-shell__grid {
+  opacity: 0.72;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+.tools-shell--vault .tools-shell__content-frame {
+  color: var(--vault-text);
+}
+
+.tools-shell--vault .tools-shell__vault-frame {
+  border-color: var(--vault-border);
+  background: linear-gradient(180deg, rgba(6, 14, 26, 0.76), rgba(3, 8, 18, 0.92));
+  box-shadow: 0 40px 120px -78px rgba(8, 47, 73, 0.92);
+}
+
+.tools-shell--vault .tools-shell__vault-frame-overlay,
+.tools-shell--vault .tools-shell__vault-frame-spotlight,
+.tools-shell--vault .tools-shell__vault-frame-sheen {
+  background-color: transparent;
+}
+
+.tools-shell--vault .tools-shell__section {
+  position: relative;
+}
+
+.tools-shell--vault .tools-runtime-banner {
+  border-color: rgba(248, 113, 113, 0.34);
+  background: linear-gradient(180deg, rgba(69, 10, 10, 0.82), rgba(30, 6, 10, 0.92));
+  color: rgba(254, 226, 226, 0.96);
+  box-shadow: inset 0 1px 0 rgba(254, 202, 202, 0.08);
+}
+
+.tools-shell--vault .tools-panel-shell--vault {
+  border-color: var(--vault-border);
+  background: linear-gradient(180deg, rgba(8, 17, 31, 0.86), rgba(3, 9, 19, 0.96));
+  box-shadow: var(--vault-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.tools-shell--vault .tools-panel-shell__aurora {
+  background:
+    radial-gradient(circle at 12% -8%, rgba(34, 183, 255, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 86% 0%, rgba(125, 211, 252, 0.12) 0%, transparent 34%);
+}
+
+.tools-shell--vault .tools-panel-shell__grid {
+  opacity: 0.58;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+.tools-shell--vault .tools-mode-switcher {
+  border-color: rgba(148, 215, 255, 0.12);
+  background: linear-gradient(180deg, rgba(4, 11, 21, 0.9), rgba(8, 17, 31, 0.76));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(148, 163, 184, 0.06);
+}
+
+.tools-shell--vault .tools-mode-btn--active {
+  border-color: rgba(103, 232, 249, 0.28);
+  background: linear-gradient(135deg, rgba(34, 183, 255, 0.22), rgba(8, 47, 73, 0.92));
+  color: var(--vault-text);
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14), 0 14px 32px -24px rgba(34, 183, 255, 0.48);
+}
+
+.tools-shell--vault .tools-mode-btn--idle {
+  color: var(--vault-text-muted);
+}
+
+.tools-shell--vault .tools-mode-btn--idle:hover {
+  color: var(--vault-text);
+}
+
+.tools-shell--vault .tools-field-shell {
+  border-color: var(--vault-border);
+  background: linear-gradient(180deg, rgba(10, 18, 33, 0.8), rgba(5, 10, 21, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), var(--vault-shadow-soft);
+}
+
+.tools-shell--vault .tools-card,
+.tools-shell--vault .tools-chip,
+.tools-shell--vault .tools-quick-pick,
+.tools-shell--vault .tools-preset-card {
+  border-color: var(--vault-border);
+  background: linear-gradient(180deg, rgba(8, 16, 30, 0.82), rgba(4, 10, 20, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), var(--vault-shadow-soft);
+  color: var(--vault-text);
+}
+
+.tools-shell--vault .tools-chip,
+.tools-shell--vault .tools-quick-pick {
+  background: linear-gradient(180deg, rgba(6, 14, 27, 0.76), rgba(4, 10, 20, 0.9));
+}
+
+.tools-shell--vault .tools-quick-pick:hover,
+.tools-shell--vault .tools-preset-card:hover,
+.tools-shell--vault .tools-chip:hover {
+  border-color: rgba(103, 232, 249, 0.24);
+  background: linear-gradient(180deg, rgba(8, 20, 36, 0.9), rgba(4, 13, 25, 0.96));
+}
+
+.tools-shell--vault .tools-preset-card[aria-checked="true"] {
+  border-color: rgba(103, 232, 249, 0.3);
+  background: linear-gradient(180deg, rgba(10, 30, 49, 0.88), rgba(4, 14, 28, 0.96));
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.1), 0 20px 44px -30px rgba(34, 183, 255, 0.34);
+}
+
+.tools-shell--vault .tools-cta-primary {
+  border-color: rgba(103, 232, 249, 0.28);
+  background: linear-gradient(135deg, rgba(34, 183, 255, 0.24), rgba(8, 47, 73, 0.94));
+  color: var(--vault-text);
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14), 0 18px 38px -24px rgba(34, 183, 255, 0.38);
+}
+
+.tools-shell--vault .tools-cta-primary:hover {
+  border-color: rgba(165, 243, 252, 0.42);
+  background: linear-gradient(135deg, rgba(34, 183, 255, 0.34), rgba(12, 74, 110, 0.98));
+}
+
+.tools-shell--vault .tools-cta-primary:focus-visible {
+  outline: 2px solid rgba(103, 232, 249, 0.4);
+  outline-offset: 3px;
+}
+
+.tools-shell--vault .tools-card-asset-symbol {
+  color: var(--vault-text);
+  text-shadow: 0 0 20px rgba(34, 183, 255, 0.14);
+}
+
+.tools-shell--vault .tools-card-metric-label,
+.tools-shell--vault .tools-card-score-label {
+  color: var(--vault-text-muted);
+}
+
+.tools-shell--vault .tools-card-metric-value,
+.tools-shell--vault .tools-card-score-value {
+  color: var(--vault-text);
+}
+
+.tools-shell--vault .heat-tone-high {
+  color: rgba(236, 254, 255, 0.98);
+  background-color: rgba(8, 145, 178, 0.24);
+  border-color: rgba(103, 232, 249, 0.34);
+}
+
+.tools-shell--vault .heat-tone-mid {
+  color: rgba(226, 232, 240, 0.96);
+  background-color: rgba(51, 65, 85, 0.42);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.tools-shell--vault .heat-tone-low {
+  color: rgba(255, 237, 213, 0.94);
+  background-color: rgba(120, 53, 15, 0.32);
+  border-color: rgba(251, 146, 60, 0.28);
+}
+
+.tools-shell--vault select option {
+  background-color: var(--vault-obsidian-soft);
+  color: var(--vault-text);
+}
+
+.tools-shell--vault [class*="text-slate-50"],
+.tools-shell--vault [class*="text-slate-100"],
+.tools-shell--vault [class*="text-slate-200"] {
+  color: var(--vault-text);
+}
+
+.tools-shell--vault [class*="text-slate-300"],
+.tools-shell--vault [class*="text-slate-400"] {
+  color: var(--vault-text-muted);
+}
+
+.tools-shell--vault [class*="text-cyan-100"],
+.tools-shell--vault [class*="text-cyan-200"] {
+  color: rgba(217, 249, 255, 0.98);
+}
+
+.tools-shell--vault [class*="text-red-200"] {
+  color: rgba(254, 226, 226, 0.96);
+}
+
+.tools-shell--vault [class*="text-warning"] {
+  color: rgba(251, 191, 36, 0.96);
+}
+
+.tools-shell--vault [class*="text-amber-700"] {
+  color: rgba(252, 211, 77, 0.96);
+}
+
+.tools-shell--vault [class*="bg-slate-950"],
+.tools-shell--vault [class*="bg-slate-900"],
+.tools-shell--vault [class*="bg-slate-800"] {
+  background-color: rgba(4, 10, 20, 0.88);
+}
+
+.tools-shell--vault [class*="border-white/"] {
+  border-color: var(--vault-border);
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault,
+html.light .tools-shell.tools-shell--vault {
+  background:
+    radial-gradient(circle at 18% -10%, rgba(34, 183, 255, 0.18) 0%, transparent 34%),
+    radial-gradient(circle at 82% 2%, rgba(125, 211, 252, 0.1) 0%, transparent 32%),
+    linear-gradient(180deg, #020713 0%, #030915 46%, #020611 100%) !important;
+  color: var(--vault-text) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__base,
+html.light .tools-shell.tools-shell--vault .tools-shell__base {
+  background:
+    radial-gradient(circle at 14% -8%, rgba(34, 183, 255, 0.22) 0%, transparent 34%),
+    radial-gradient(circle at 84% 6%, rgba(56, 189, 248, 0.12) 0%, transparent 28%),
+    linear-gradient(180deg, var(--vault-obsidian) 0%, var(--vault-obsidian-deep) 100%) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__aurora,
+html.light .tools-shell.tools-shell--vault .tools-shell__aurora {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(34, 183, 255, 0.22) 0%, transparent 36%),
+    radial-gradient(circle at 76% 8%, rgba(14, 165, 233, 0.12) 0%, transparent 30%) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__grid,
+html.light .tools-shell.tools-shell--vault .tools-shell__grid,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell__grid,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell__grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell__aurora,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell__aurora {
+  background:
+    radial-gradient(circle at 12% -8%, rgba(34, 183, 255, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 86% 0%, rgba(125, 211, 252, 0.12) 0%, transparent 34%) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__vault-frame,
+html.light .tools-shell.tools-shell--vault .tools-shell__vault-frame {
+  background: linear-gradient(180deg, rgba(6, 14, 26, 0.76), rgba(3, 8, 18, 0.92)) !important;
+  border-color: var(--vault-border) !important;
+  box-shadow: 0 40px 120px -78px rgba(8, 47, 73, 0.92) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__vault-frame-overlay,
+html.light .tools-shell.tools-shell--vault .tools-shell__vault-frame-overlay,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__vault-frame-spotlight,
+html.light .tools-shell.tools-shell--vault .tools-shell__vault-frame-spotlight,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-shell__vault-frame-sheen,
+html.light .tools-shell.tools-shell--vault .tools-shell__vault-frame-sheen {
+  background-color: transparent !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell--vault,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell--vault,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-mode-switcher,
+html.light .tools-shell.tools-shell--vault .tools-mode-switcher,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-field-shell,
+html.light .tools-shell.tools-shell--vault .tools-field-shell,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card,
+html.light .tools-shell.tools-shell--vault .tools-card,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-chip,
+html.light .tools-shell.tools-shell--vault .tools-chip,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-quick-pick,
+html.light .tools-shell.tools-shell--vault .tools-quick-pick,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-preset-card,
+html.light .tools-shell.tools-shell--vault .tools-preset-card,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-runtime-banner,
+html.light .tools-shell.tools-shell--vault .tools-runtime-banner,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-cta-primary,
+html.light .tools-shell.tools-shell--vault .tools-cta-primary {
+  background-color: rgba(4, 10, 20, 0.88) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-hero-title,
+html.light .tools-shell.tools-shell--vault .tools-hero-title,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-mode-btn--active,
+html.light .tools-shell.tools-shell--vault .tools-mode-btn--active,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-cta-primary,
+html.light .tools-shell.tools-shell--vault .tools-cta-primary,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-asset-symbol,
+html.light .tools-shell.tools-shell--vault .tools-card-asset-symbol,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-metric-value,
+html.light .tools-shell.tools-shell--vault .tools-card-metric-value,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-score-value,
+html.light .tools-shell.tools-shell--vault .tools-card-score-value,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-quick-pick,
+html.light .tools-shell.tools-shell--vault .tools-quick-pick,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-preset-card,
+html.light .tools-shell.tools-shell--vault .tools-preset-card,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-chip,
+html.light .tools-shell.tools-shell--vault .tools-chip {
+  color: var(--vault-text) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-mode-btn--idle,
+html.light .tools-shell.tools-shell--vault .tools-mode-btn--idle,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-metric-label,
+html.light .tools-shell.tools-shell--vault .tools-card-metric-label,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-score-label,
+html.light .tools-shell.tools-shell--vault .tools-card-score-label,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell--vault .text-slate-300,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell--vault .text-slate-300,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell--vault .text-slate-400,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell--vault .text-slate-400 {
+  color: var(--vault-text-muted) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-asset-symbol,
+html.light .tools-shell.tools-shell--vault .tools-card-asset-symbol,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-metric-value,
+html.light .tools-shell.tools-shell--vault .tools-card-metric-value,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-score-value,
+html.light .tools-shell.tools-shell--vault .tools-card-score-value {
+  color: var(--vault-text) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-metric-label,
+html.light .tools-shell.tools-shell--vault .tools-card-metric-label,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-card-score-label,
+html.light .tools-shell.tools-shell--vault .tools-card-score-label {
+  color: var(--vault-text-muted) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault [class*="text-cyan-100"],
+html[data-theme="light"] .tools-shell.tools-shell--vault [class*="text-cyan-200"],
+html.light .tools-shell.tools-shell--vault [class*="text-cyan-100"],
+html.light .tools-shell.tools-shell--vault [class*="text-cyan-200"] {
+  color: rgba(217, 249, 255, 0.98) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault [class*="text-red-200"],
+html.light .tools-shell.tools-shell--vault [class*="text-red-200"] {
+  color: rgba(254, 226, 226, 0.96) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault [class*="text-warning"],
+html.light .tools-shell.tools-shell--vault [class*="text-warning"] {
+  color: rgba(251, 191, 36, 0.96) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault [class*="text-amber-700"],
+html.light .tools-shell.tools-shell--vault [class*="text-amber-700"] {
+  color: rgba(252, 211, 77, 0.96) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault [class*="border-white/"],
+html.light .tools-shell.tools-shell--vault [class*="border-white/"] {
+  border-color: var(--vault-border) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell--vault .bg-slate-950,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell--vault .bg-slate-950,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell--vault .bg-slate-900,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell--vault .bg-slate-900,
+html[data-theme="light"] .tools-shell.tools-shell--vault .tools-panel-shell--vault .bg-slate-800,
+html.light .tools-shell.tools-shell--vault .tools-panel-shell--vault .bg-slate-800 {
+  background-color: rgba(4, 10, 20, 0.88) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .heat-tone-high,
+html.light .tools-shell.tools-shell--vault .heat-tone-high {
+  color: rgba(236, 254, 255, 0.98) !important;
+  background-color: rgba(8, 145, 178, 0.24) !important;
+  border-color: rgba(103, 232, 249, 0.34) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .heat-tone-mid,
+html.light .tools-shell.tools-shell--vault .heat-tone-mid {
+  color: rgba(226, 232, 240, 0.96) !important;
+  background-color: rgba(51, 65, 85, 0.42) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+html[data-theme="light"] .tools-shell.tools-shell--vault .heat-tone-low,
+html.light .tools-shell.tools-shell--vault .heat-tone-low {
+  color: rgba(255, 237, 213, 0.94) !important;
+  background-color: rgba(120, 53, 15, 0.32) !important;
+  border-color: rgba(251, 146, 60, 0.28) !important;
 }
 
 /* ─── Hero Borsa Uzayı Candlestick Background ─── */

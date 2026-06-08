@@ -252,10 +252,20 @@ const DEFAULT_LONG_FILTERS: LongFilters = {
   minMarketCap: "bist100",
 };
 
-const PANEL_CARD = "tools-card rounded-xl border border-slate-200 bg-transparent p-4";
+const PANEL_CARD =
+  "tools-card rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.72),rgba(2,6,23,0.9))] p-4 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]";
 
 const GLASS_CHIP =
-  "tools-chip border border-slate-300 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-sm";
+  "tools-chip border border-white/12 bg-slate-950/55 text-slate-100 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(148,163,184,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/30 hover:bg-slate-900/75";
+
+const FIELD_SHELL =
+  "tools-field-shell rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.66),rgba(2,6,23,0.86))] p-3 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]";
+
+const SURFACE_INPUT =
+  "w-full rounded-xl border border-white/12 bg-slate-950/60 px-3 py-2 font-display text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus-visible:outline-none focus-visible:border-cyan-300/45 focus-visible:ring-2 focus-visible:ring-cyan-300/25 focus-visible:ring-offset-0";
+
+const PRIMARY_CTA =
+  "tools-cta-primary rounded-xl border border-cyan-300/25 bg-[linear-gradient(135deg,rgba(34,183,255,0.24),rgba(8,47,73,0.92))] px-4 py-2 font-display text-sm font-semibold text-slate-50 transition hover:-translate-y-0.5 hover:border-cyan-200/40 hover:bg-[linear-gradient(135deg,rgba(34,183,255,0.34),rgba(12,74,110,0.96))]";
 
 const HEATMAP_TONES = ["heat-tone-high", "heat-tone-mid", "heat-tone-low"] as const;
 
@@ -794,12 +804,17 @@ export default function UniversalAssetComparisonPanel() {
   }
 
   return (
-    <section className="tools-panel-shell relative w-full max-w-full overflow-x-hidden rounded-[34px] border border-slate-300 bg-white p-4 shadow-sm sm:p-6">
+    <section className="tools-panel-shell tools-panel-shell--vault relative isolate w-full max-w-full overflow-x-hidden rounded-[34px] border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.78),rgba(2,6,23,0.94))] p-4 shadow-[0_32px_96px_-56px_rgba(8,47,73,0.95)] sm:p-6">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="tools-panel-shell__aurora absolute inset-0 bg-[radial-gradient(circle_at_12%_-8%,rgba(34,183,255,0.18),transparent_42%),radial-gradient(circle_at_86%_0%,rgba(168,85,247,0.16),transparent_36%)]" />
+        <div className="tools-panel-shell__grid absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[size:26px_26px] opacity-70" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),transparent)]" />
+      </div>
 
       <div className="relative z-10">
         <div className="mx-auto w-full max-w-4xl overflow-hidden text-center">
           <div className="flex justify-center">
-            <div className="inline-flex rounded-xl border border-slate-300 bg-white p-1">
+            <div className="tools-mode-switcher inline-flex rounded-2xl border border-white/10 bg-slate-950/45 p-1 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
               {MODE_OPTIONS.map((option) => {
                 const isActive = option.key === mode;
                 return (
@@ -809,8 +824,8 @@ export default function UniversalAssetComparisonPanel() {
                     onClick={() => setMode(option.key)}
                     className={`tools-mode-btn rounded-lg px-4 py-2 font-display text-sm font-semibold transition-all ${
                       isActive
-                        ? "tools-mode-btn--active border border-sky-600 bg-sky-100 text-sky-900"
-                        : "tools-mode-btn--idle text-slate-700 hover:text-sky-700"
+                        ? "tools-mode-btn--active border border-cyan-300/30 bg-cyan-400/15 text-cyan-100 shadow-[inset_0_1px_0_rgba(186,230,253,0.18)]"
+                        : "tools-mode-btn--idle text-slate-300 hover:text-cyan-100"
                     }`}
                   >
                     {option.label}
@@ -821,7 +836,7 @@ export default function UniversalAssetComparisonPanel() {
           </div>
 
           <div className="mt-3">
-            <h2 className="tools-hero-title mx-auto w-full max-w-[88%] whitespace-nowrap text-center font-display text-[clamp(0.52rem,1.75vw,1.72rem)] font-semibold leading-tight tracking-[0.004em] text-slate-900">
+            <h2 className="tools-hero-title mx-auto w-full max-w-[88%] whitespace-nowrap text-center font-display text-[clamp(0.52rem,1.75vw,1.72rem)] font-semibold leading-tight tracking-[0.004em] text-slate-100">
               {title}
             </h2>
           </div>
@@ -830,18 +845,18 @@ export default function UniversalAssetComparisonPanel() {
         <div className="mx-auto mt-7 max-w-3xl space-y-3">
           {mode === "compare" ? (
             <>
-              <div className="rounded-xl border border-slate-300 bg-white p-3 shadow-sm">
+              <div className={FIELD_SHELL}>
                 <label className="block space-y-1">
-                  <span className="font-display text-[11px] text-slate-700">Adım 1 · Yatırım ufku</span>
+                  <span className="font-display text-[11px] text-slate-300">Adım 1 · Yatırım ufku</span>
                   <select
                     value={timeHorizon}
                     onChange={(event) => {
                       const value = event.target.value as TimeHorizon;
                       setTimeHorizon(value);
-                      setCompareRequested(false);
-                      setAnalysisData(null);
-                    }}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                       setCompareRequested(false);
+                       setAnalysisData(null);
+                     }}
+                    className={SURFACE_INPUT}
                   >
                     <option value="" disabled>
                       Önce yatırım ufkunu seçin
@@ -856,8 +871,8 @@ export default function UniversalAssetComparisonPanel() {
               </div>
 
               {compareStepReady ? (
-                <div className="relative z-[90] rounded-xl border border-slate-300 bg-white p-3 shadow-sm">
-                  <p className="mb-2 font-display text-[11px] text-slate-700">Adım 2 · Hisse ekleme</p>
+                <div className={`${FIELD_SHELL} relative z-[90]`}>
+                  <p className="mb-2 font-display text-[11px] text-slate-300">Adım 2 · Hisse ekleme</p>
                   <AssetSearchInput
                     selectedAssets={selectedCompareAssets}
                     onSelectionChange={handleCompareSelectionChange}
@@ -881,7 +896,7 @@ export default function UniversalAssetComparisonPanel() {
                             return [...prev, asset];
                           });
                         }}
-                        className="rounded-full border border-slate-300 bg-white px-3 py-1 font-display text-[11px] tracking-[0.03em] text-slate-900 transition-all hover:-translate-y-0.5 hover:border-sky-500 hover:text-sky-700"
+                        className="tools-quick-pick rounded-full border border-white/12 bg-slate-950/55 px-3 py-1 font-display text-[11px] tracking-[0.03em] text-slate-100 transition-all backdrop-blur-xl hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-slate-900/80 hover:text-cyan-100"
                       >
                         {asset.ticker} ekle
                       </button>
@@ -895,7 +910,7 @@ export default function UniversalAssetComparisonPanel() {
                   <button
                     type="button"
                     onClick={handleStartCompare}
-                    className="rounded-xl border border-sky-700 bg-sky-700 px-4 py-2 font-display text-sm font-semibold text-white transition hover:bg-sky-800"
+                    className={PRIMARY_CTA}
                   >
                     Adım 3 · Hisseleri Karşılaştır
                   </button>
@@ -904,13 +919,13 @@ export default function UniversalAssetComparisonPanel() {
             </>
           ) : (
             <>
-              <div className="rounded-xl border border-slate-300 bg-white p-3 shadow-sm">
+              <div className={FIELD_SHELL}>
                 <label className="block space-y-1">
-                  <span className="font-display text-[11px] text-slate-700">Adım 1 · Profil ufku</span>
+                  <span className="font-display text-[11px] text-slate-300">Adım 1 · Profil ufku</span>
                   <select
                     value={discoverHorizon}
                     onChange={(event) => handleDiscoverHorizonChange(event.target.value as DiscoverHorizon)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                    className={SURFACE_INPUT}
                   >
                     {HORIZON_OPTIONS.map((option) => (
                       <option key={`discover-horizon:${option.value}`} value={option.value}>
@@ -921,8 +936,8 @@ export default function UniversalAssetComparisonPanel() {
                 </label>
               </div>
 
-              <div className="rounded-2xl border border-slate-300 bg-white p-3 shadow-sm">
-                <div className="mb-3 flex items-center gap-2 text-slate-700">
+              <div className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.66),rgba(2,6,23,0.86))] p-3 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <div className="mb-3 flex items-center gap-2 text-slate-300">
                   <SlidersHorizontal className="h-4 w-4" />
                   <p className="font-display text-xs font-semibold tracking-[0.08em]">Adım 2 · Profil seçimi</p>
                 </div>
@@ -937,35 +952,35 @@ export default function UniversalAssetComparisonPanel() {
                         role="radio"
                         aria-checked={isActive}
                         onClick={() => handleDiscoverPresetChange(preset.key)}
-                        className={`rounded-xl border p-3 text-left transition ${
+                        className={`tools-preset-card rounded-xl border p-3 text-left transition ${
                           isActive
-                            ? "border-sky-600 bg-sky-50 text-sky-900"
-                            : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+                            ? "border-cyan-300/35 bg-cyan-400/12 text-cyan-100 shadow-[inset_0_1px_0_rgba(186,230,253,0.16)]"
+                            : "border-white/12 bg-slate-950/50 text-slate-100 hover:border-cyan-300/25 hover:bg-slate-900/75"
                         }`}
                       >
                         <p className="font-display text-sm font-semibold">{preset.label}</p>
-                        <p className="mt-1 text-xs text-slate-600">{preset.summary}</p>
+                        <p className="mt-1 text-xs text-slate-300">{preset.summary}</p>
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="mt-3 rounded-xl border border-slate-300 bg-white">
+                <div className="tools-field-shell mt-3 rounded-xl border border-white/10 bg-slate-950/40 backdrop-blur-xl">
                   <button
                     type="button"
                     onClick={() => setAdvancedSettingsOpen((current) => !current)}
-                    className="flex w-full items-center justify-between px-3 py-2 font-display text-xs text-slate-900"
+                    className="flex w-full items-center justify-between px-3 py-2 font-display text-xs text-slate-100"
                   >
                     <span>Adım 3 · Gelişmiş Ayarlar</span>
                     <span>{advancedSettingsOpen ? "−" : "+"}</span>
                   </button>
 
                   {advancedSettingsOpen ? (
-                    <div className="grid gap-3 border-t border-slate-300 px-3 py-3 md:grid-cols-2">
+                    <div className="grid gap-3 border-t border-white/10 px-3 py-3 md:grid-cols-2">
                       {discoverHorizon === "short" ? (
                         <>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Momentum Toleransı</span>
+                            <span className="font-display text-[11px] text-slate-300">Momentum Toleransı</span>
                             <select
                               value={shortFilters.momentumTolerance}
                               onChange={(event) => {
@@ -973,7 +988,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="low">Düşük</option>
                               <option value="medium">Orta</option>
@@ -981,7 +996,7 @@ export default function UniversalAssetComparisonPanel() {
                             </select>
                           </label>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Katalizör Beklentisi</span>
+                            <span className="font-display text-[11px] text-slate-300">Katalizör Beklentisi</span>
                             <select
                               value={shortFilters.catalystExpectation}
                               onChange={(event) => {
@@ -989,7 +1004,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="near">Yakın (7 gün)</option>
                               <option value="mid">Orta (7-30 gün)</option>
@@ -997,7 +1012,7 @@ export default function UniversalAssetComparisonPanel() {
                             </select>
                           </label>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Kurumsal Teyit</span>
+                            <span className="font-display text-[11px] text-slate-300">Kurumsal Teyit</span>
                             <select
                               value={shortFilters.institutionalConfirmation}
                               onChange={(event) => {
@@ -1005,7 +1020,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="required">Zorunlu</option>
                               <option value="preferred">Tercih Edilir</option>
@@ -1013,7 +1028,7 @@ export default function UniversalAssetComparisonPanel() {
                             </select>
                           </label>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Nakde Çevirme</span>
+                            <span className="font-display text-[11px] text-slate-300">Nakde Çevirme</span>
                             <select
                               value={shortFilters.liquidityNeed}
                               onChange={(event) => {
@@ -1021,7 +1036,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="low">Düşük</option>
                               <option value="medium">Orta</option>
@@ -1032,7 +1047,7 @@ export default function UniversalAssetComparisonPanel() {
                       ) : (
                         <>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Risk Hassasiyeti</span>
+                            <span className="font-display text-[11px] text-slate-300">Risk Hassasiyeti</span>
                             <select
                               value={longFilters.riskSensitivity}
                               onChange={(event) => {
@@ -1040,7 +1055,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="low">Düşük</option>
                               <option value="medium">Orta</option>
@@ -1048,7 +1063,7 @@ export default function UniversalAssetComparisonPanel() {
                             </select>
                           </label>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Büyüme Beklentisi</span>
+                            <span className="font-display text-[11px] text-slate-300">Büyüme Beklentisi</span>
                             <select
                               value={longFilters.growthExpectation}
                               onChange={(event) => {
@@ -1056,7 +1071,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="value">Değer Odaklı</option>
                               <option value="balanced">Dengeli</option>
@@ -1064,7 +1079,7 @@ export default function UniversalAssetComparisonPanel() {
                             </select>
                           </label>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Döviz Hassasiyeti</span>
+                            <span className="font-display text-[11px] text-slate-300">Döviz Hassasiyeti</span>
                             <select
                               value={longFilters.fxSensitivity}
                               onChange={(event) => {
@@ -1072,7 +1087,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="tl_strength">TL Güçlenme</option>
                               <option value="neutral">Nötr</option>
@@ -1080,7 +1095,7 @@ export default function UniversalAssetComparisonPanel() {
                             </select>
                           </label>
                           <label className="space-y-1">
-                            <span className="font-display text-[11px] text-slate-700">Minimum Piyasa Değeri</span>
+                            <span className="font-display text-[11px] text-slate-300">Minimum Piyasa Değeri</span>
                             <select
                               value={longFilters.minMarketCap}
                               onChange={(event) => {
@@ -1088,7 +1103,7 @@ export default function UniversalAssetComparisonPanel() {
                                 setDiscoveryRequested(false);
                                 setDiscoveryData(null);
                               }}
-                              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-display text-sm text-slate-900 outline-none"
+                              className={SURFACE_INPUT}
                             >
                               <option value="bist30">BIST30</option>
                               <option value="bist100">BIST100</option>
@@ -1101,13 +1116,13 @@ export default function UniversalAssetComparisonPanel() {
                   ) : null}
                 </div>
 
-                <p className="mt-3 text-xs text-slate-700">{selectedDiscoverPreset?.summary}</p>
+                <p className="mt-3 text-xs text-slate-300">{selectedDiscoverPreset?.summary}</p>
 
                 <div className="mt-3 flex justify-end">
                   <button
                     type="button"
                     onClick={handleRunDiscover}
-                    className="rounded-xl border border-sky-700 bg-sky-700 px-4 py-2 font-display text-sm font-semibold text-white transition hover:bg-sky-800"
+                    className={PRIMARY_CTA}
                   >
                     Adım 4 · Profili Tara
                   </button>
@@ -1118,7 +1133,7 @@ export default function UniversalAssetComparisonPanel() {
         </div>
 
         {isLoading && ((mode === "compare" && compareRequested) || (mode === "discover" && discoveryRequested)) ? (
-          <div className="mx-auto mt-4 flex max-w-3xl items-center gap-2 rounded-xl border border-sky-300 bg-sky-50 px-3 py-2 text-xs text-slate-900">
+          <div className="mx-auto mt-4 flex max-w-3xl items-center gap-2 rounded-xl border border-cyan-300/20 bg-slate-950/60 px-3 py-2 text-xs text-slate-100 backdrop-blur-xl">
             <LoaderCircle className="h-4 w-4 animate-spin" style={{ color: ACCENT_BLUE }} />
             {mode === "compare"
               ? "Karşılaştırma hesaplanıyor..."
@@ -1132,16 +1147,16 @@ export default function UniversalAssetComparisonPanel() {
           </div>
         ) : null}
 
-        <div className="mx-auto mt-6 max-w-6xl space-y-4 rounded-2xl border border-slate-300 bg-white p-4">
+        <div className="mx-auto mt-6 max-w-6xl space-y-4 rounded-[28px] border border-white/10 bg-slate-950/35 p-4 backdrop-blur-xl shadow-[0_32px_96px_-64px_rgba(8,47,73,0.85)]">
           {showCompareResults ? (
             <>
               <div className={PANEL_CARD}>
-                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-700">Seçili Kriterlere Göre Metrik Dağılım Özeti</p>
-                <p className="mt-2 text-sm text-slate-800">{neutralMetricsSummary}</p>
+                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-300">Seçili Kriterlere Göre Metrik Dağılım Özeti</p>
+                <p className="mt-2 text-sm text-slate-100">{neutralMetricsSummary}</p>
               </div>
 
               <div className={PANEL_CARD}>
-                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-black">Karşılaştırılan Varlık Kartları</p>
+                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-300">Karşılaştırılan Varlık Kartları</p>
                 <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {compareCards.map((card, index) => (
                     <article key={`compare-card:${card.symbol}`} className={`${GLASS_CHIP} tools-premium-copy animate-fade-in-left rounded-xl p-4`} style={rowAnimationStyle(index)}>
@@ -1149,7 +1164,7 @@ export default function UniversalAssetComparisonPanel() {
                         <h4 className="tools-card-asset-symbol">{card.symbol}</h4>
                         {card.isFallback ? (
                           <span
-                            className="rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs text-slate-700"
+                            className="rounded-full border border-white/12 bg-slate-950/70 px-2 py-0.5 text-xs text-slate-200"
                             title={
                               card.hasCriticalDataGap
                                 ? "Bu varlıkta veri yetersiz. Puanlar karşılaştırma yerine nötr gösterimde tutulur."
@@ -1162,8 +1177,8 @@ export default function UniversalAssetComparisonPanel() {
                           </span>
                         ) : null}
                       </div>
-                      <div className="mt-3 rounded-md border border-slate-300 bg-white px-3 py-2">
-                        <div className="flex items-center justify-between text-slate-900">
+                      <div className="mt-3 rounded-md border border-white/12 bg-slate-950/70 px-3 py-2">
+                        <div className="flex items-center justify-between text-slate-100">
                           <span className="tools-card-score-label">FINCOGNIS PUAN</span>
                           <span className="tools-card-score-value">
                             {card.totalScore === null ? "Veri yetersiz" : card.totalScore.toFixed(1)}
@@ -1184,12 +1199,12 @@ export default function UniversalAssetComparisonPanel() {
                                     : "Karar Simülasyonu";
 
                           return (
-                            <div key={`${card.symbol}:${criterion.id}`} className="flex items-center justify-between gap-2 text-black">
+                            <div key={`${card.symbol}:${criterion.id}`} className="flex items-center justify-between gap-2 text-slate-100">
                               <div className="flex-1">
                                 <span className="tools-card-metric-label">{compareCriterionDisplayLabel(criterion)}</span>
                               </div>
                               {value === null ? (
-                                <span className="rounded-md border border-slate-300 px-2 py-0.5 text-sm font-medium text-black">Veri yok</span>
+                                <span className="rounded-md border border-white/12 bg-slate-950/65 px-2 py-0.5 text-sm font-medium text-slate-100">Veri yok</span>
                               ) : (
                                 <span className={`tools-card-metric-value rounded-md border px-2 py-0.5 ${heatCellTone(toneLabel, value)}`}>
                                   {value.toFixed(1)}
@@ -1205,10 +1220,10 @@ export default function UniversalAssetComparisonPanel() {
               </div>
 
               <div className={PANEL_CARD}>
-                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-700">Ham Veri Gösterimi</p>
+                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-300">Ham Veri Gösterimi</p>
                 <div className="mt-3 space-y-2">
                   {insightLines.slice(0, 3).map((line, index) => (
-                    <p key={`insight:${index}`} className={`${GLASS_CHIP} rounded-lg px-3 py-2 text-sm text-slate-900`}>
+                    <p key={`insight:${index}`} className={`${GLASS_CHIP} rounded-lg px-3 py-2 text-sm text-slate-100`}>
                       {line}
                     </p>
                   ))}
@@ -1219,21 +1234,21 @@ export default function UniversalAssetComparisonPanel() {
 
           {mode === "compare" && compareRequested && !analysisLoading && !analysisData && !analysisError ? (
             <div className={PANEL_CARD}>
-              <p className="text-sm text-slate-700">Karşılaştırma sonucu üretilemedi. Varlık seçimini gözden geçirip tekrar deneyin.</p>
+              <p className="text-sm text-slate-200">Karşılaştırma sonucu üretilemedi. Varlık seçimini gözden geçirip tekrar deneyin.</p>
             </div>
           ) : null}
 
           {showDiscoveryResults ? (
             <>
               <div className={PANEL_CARD}>
-                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-700">Profil Keşif Çıktısı</p>
-                <p className="mt-2 text-sm text-slate-800">Tarama Evreni: Tüm BIST hisseleri (.IS doğrulamalı)</p>
-                <p className="mt-1 text-xs text-slate-700">
+                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-300">Profil Keşif Çıktısı</p>
+                <p className="mt-2 text-sm text-slate-100">Tarama Evreni: Tüm BIST hisseleri (.IS doğrulamalı)</p>
+                <p className="mt-1 text-xs text-slate-300">
                   Taranan hisse: {discoveryData?.totalScanned ?? 0} · Cache: {discoveryData?.cached ? `Evet (${discoveryData.cacheAge})` : "Hayır"}
                 </p>
                 {discoveryData?.macroSnapshot ? (
                   <>
-                    <p className="mt-1 text-xs text-slate-700">
+                    <p className="mt-1 text-xs text-slate-300">
                       Makro Snapshot: Politika faizi %{discoveryData.macroSnapshot.policyRate.toFixed(2)} · Kaynak: {discoveryData.macroSnapshot.source}
                     </p>
                     {discoveryData.macroSnapshot.source === "last_known_fallback" ? (
@@ -1246,9 +1261,9 @@ export default function UniversalAssetComparisonPanel() {
               </div>
 
               <div className={PANEL_CARD}>
-                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-700">Uygun Varlıklar</p>
-                <div className="mt-3 rounded-xl border border-slate-300 bg-white p-3">
-                  <label className="block text-xs text-slate-700" htmlFor="discover-threshold">
+                <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-300">Uygun Varlıklar</p>
+                <div className="mt-3 rounded-xl border border-white/10 bg-slate-950/50 p-3 backdrop-blur-xl">
+                  <label className="block text-xs text-slate-300" htmlFor="discover-threshold">
                     Eşik Filtreleme (Kullanıcı kontrollü): En az Uyum skoru {discoverMinFitThreshold}
                   </label>
                   <input
@@ -1259,9 +1274,9 @@ export default function UniversalAssetComparisonPanel() {
                     step={1}
                     value={discoverMinFitThreshold}
                     onChange={(event) => setDiscoverMinFitThreshold(Number(event.target.value))}
-                    className="mt-2 w-full"
+                    className="mt-2 w-full accent-cyan-300"
                   />
-                  <p className="mt-1 text-[11px] text-slate-600">
+                  <p className="mt-1 text-[11px] text-slate-400">
                     Bu liste sıralama/tavsiye üretmez; yalnızca belirlediğiniz eşiğe göre görünümü filtreler.
                   </p>
                 </div>
@@ -1269,30 +1284,30 @@ export default function UniversalAssetComparisonPanel() {
                   {discoverTopRows.map((row, index) => (
                     <article key={`discover:${row.symbol}`} className={`${GLASS_CHIP} animate-fade-in-left rounded-xl p-4`} style={rowAnimationStyle(index)}>
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-display text-lg font-semibold text-slate-900">{row.symbol}</h4>
-                        <span className="rounded-md border border-sky-300 bg-sky-100 px-2 py-1 font-data text-xs text-sky-900">
+                        <h4 className="font-display text-lg font-semibold text-slate-100">{row.symbol}</h4>
+                        <span className="rounded-md border border-cyan-300/25 bg-cyan-400/12 px-2 py-1 font-data text-xs text-cyan-100">
                           Uyum {row.profileFitScore.toFixed(1)}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-700">{row.name} · {row.sector}</p>
-                      <p className="mt-2 text-sm text-slate-800">En yüksek skor alan metrik: {row.highlightMetric}</p>
+                      <p className="mt-1 text-xs text-slate-300">{row.name} · {row.sector}</p>
+                      <p className="mt-2 text-sm text-slate-100">En yüksek skor alan metrik: {row.highlightMetric}</p>
                       {row.macroPenaltyApplied ? (
                         <p className="mt-2 text-xs text-amber-700">⚠️ Bu hisse mevcut faiz ortamında düşük ağırlık aldı.</p>
                       ) : null}
-                      {row.dataWarning ? <p className="mt-2 text-xs text-slate-700">{row.dataWarning}</p> : null}
+                      {row.dataWarning ? <p className="mt-2 text-xs text-slate-300">{row.dataWarning}</p> : null}
                     </article>
                   ))}
                 </div>
                 {discoverTopRows.length === 0 ? (
-                  <p className="mt-3 text-sm text-slate-700">Belirlediğiniz eşik değerinde gösterilecek varlık bulunamadı.</p>
+                  <p className="mt-3 text-sm text-slate-300">Belirlediğiniz eşik değerinde gösterilecek varlık bulunamadı.</p>
                 ) : null}
               </div>
             </>
           ) : null}
 
           <div className={PANEL_CARD}>
-            <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-700">Uyum ve Bilgilendirme</p>
-            <p className="mt-2 text-sm text-slate-800">{mode === "discover" ? discoveryData?.disclaimer ?? COMPLIANCE_DISCLAIMER : COMPLIANCE_DISCLAIMER}</p>
+            <p className="font-display text-[11px] font-semibold tracking-[0.08em] text-slate-300">Uyum ve Bilgilendirme</p>
+            <p className="mt-2 text-sm text-slate-100">{mode === "discover" ? discoveryData?.disclaimer ?? COMPLIANCE_DISCLAIMER : COMPLIANCE_DISCLAIMER}</p>
           </div>
         </div>
       </div>
