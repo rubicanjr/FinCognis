@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { Component, type ErrorInfo, type ReactNode, useEffect, useState } from "react";
+import React, { Component, type ErrorInfo, type ReactNode, useEffect, useState } from "react";
 import Navbar from "@/components/landing/Navbar";
 import CorrelationTest from "@/components/tools/CorrelationTest";
 import TcmbExchangeRates from "@/components/tools/TcmbExchangeRates";
@@ -42,7 +42,7 @@ class ToolsClientBoundary extends Component<{ children: ReactNode }, ClientBound
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-xl border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-300/70 hover:text-cyan-200"
+            className="mt-4 rounded-xl border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-300/70 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/45 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
             Yenileyip Devam Et
           </button>
@@ -89,11 +89,11 @@ function RuntimeIssueBanner() {
 
   return (
     <div
-      role="alert"
-      aria-live="assertive"
-      className="mb-3 rounded-xl border border-red-500/45 bg-red-950/45 px-3 py-2 text-xs text-red-200"
+      role="status"
+      aria-live="polite"
+      className="tools-runtime-banner mb-3 break-words rounded-xl border border-red-500/45 bg-red-950/45 px-3 py-2 text-xs text-red-200"
     >
-      Anlık bir sorun algılandı: {runtimeIssue}. Verileriniz korunuyor; sayfayı yenileyerek devam edebilirsiniz.
+      Runtime uyarısı: {runtimeIssue}
     </div>
   );
 }
@@ -101,37 +101,45 @@ function RuntimeIssueBanner() {
 export default function ToolsPageClient() {
   return (
     <ToolsClientBoundary>
-      <div className="tools-shell relative min-h-screen overflow-x-clip bg-surface">
-        <div className="pointer-events-none absolute inset-0">
+      <div className="tools-shell tools-shell--vault relative isolate min-h-screen overflow-x-clip bg-surface text-slate-100">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="tools-shell__base absolute inset-0" />
           <div className="tools-shell__aurora absolute inset-0" />
+          <div className="tools-shell__grid absolute inset-0" />
         </div>
 
         <Navbar />
 
-        <main className="relative z-10 mx-auto max-w-[1320px] px-4 pb-12 pt-24 sm:px-6">
-          <RuntimeIssueBanner />
+        <main className="tools-shell__content-frame tools-premium-copy relative z-10 mx-auto max-w-[1320px] px-4 pb-12 pt-24 sm:px-6">
+          <div className="tools-shell__vault-frame relative overflow-hidden rounded-[36px] border border-white/10 bg-slate-950/30 p-3 shadow-[0_40px_120px_-72px_rgba(8,47,73,0.95)] backdrop-blur-xl sm:p-4">
+            <div className="tools-shell__vault-frame-overlay pointer-events-none absolute inset-0" aria-hidden="true">
+              <div className="tools-shell__vault-frame-spotlight absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(34,183,255,0.16),transparent_72%)]" />
+              <div className="tools-shell__vault-frame-sheen absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),transparent_28%)]" />
+            </div>
 
-          <CorrelationTest />
+            <div className="relative z-10">
+              <RuntimeIssueBanner />
 
-          {/* BIST Screener Section */}
-          <div className="mt-6">
-            <BistScreener />
-          </div>
+              <div className="tools-shell__section">
+                <CorrelationTest />
+              </div>
 
-          {/* BIST Debate Section */}
-          <div className="mt-6">
-            <BistDebate />
-          </div>
+              <div className="tools-shell__section mt-6">
+                <BistScreener />
+              </div>
 
-          {/* BIST Backtest Section */}
-          <div className="mt-6">
-            <BistBacktest />
-          </div>
+              <div className="tools-shell__section mt-6">
+                <BistDebate />
+              </div>
 
-          {/* TCMB Exchange Rates Section */}
-          <div className="mt-6">
-            <TcmbExchangeRates />
+              <div className="tools-shell__section mt-6">
+                <BistBacktest />
+              </div>
+
+              <div className="tools-shell__section mt-6">
+                <TcmbExchangeRates />
+              </div>
+            </div>
           </div>
         </main>
       </div>
